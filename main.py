@@ -1,3 +1,5 @@
+import random
+
 def counting_sort(input_array: list[int]) -> list[int]:
     if not input_array:
         return []
@@ -6,7 +8,6 @@ def counting_sort(input_array: list[int]) -> list[int]:
     maximum_value = max(input_array)
     value_range = maximum_value - minimum_value + 1
 
-    # Mitigação de segurança: previne exaustão de memória (OOM)
     if value_range > 10**7:
         raise ValueError("Range de valores excessivo. Risco de Out of Memory.")
 
@@ -33,20 +34,26 @@ def counting_sort(input_array: list[int]) -> list[int]:
 
 
 def main() -> None:
-    test_cases = [
-        ("Array padrão", [4, 2, 2, 8, 3, 3, 1]),
-        ("Array com negativos", [-5, -2, 9, 0, -1, 2, 3]),
-        ("Array ordenado", [1, 2, 3, 4, 5]),
-        ("Array vazio", []),
-        ("Elemento único", [42])
-    ]
+    try:
+        num_arrays = int(input("Informe a quantidade de arrays: "))
+        array_size = int(input("Informe o tamanho global dos arrays: "))
 
-    for description, input_array in test_cases:
+        if num_arrays < 1 or array_size < 0:
+            print("Valores inválidos. A quantidade deve ser >= 1 e o tamanho >= 0.")
+            return
+    except ValueError:
+        print("Erro: Entrada não é um número inteiro válido.")
+        return
+
+    for index in range(num_arrays):
+        input_array = [random.randint(-1000, 1000) for _ in range(array_size)]
+        
         try:
             sorted_array = counting_sort(input_array)
-            print(f"{description}: {sorted_array}")
+            print(f"\nArray {index + 1} original: {input_array}")
+            print(f"Array {index + 1} ordenado: {sorted_array}")
         except ValueError as exception:
-            print(f"Erro ({description}): {exception}")
+            print(f"\nErro no Array {index + 1}: {exception}")
 
 if __name__ == "__main__":
     main()
